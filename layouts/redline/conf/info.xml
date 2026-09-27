@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout version="0.2">
+	<responsive>true</responsive>
+	<title xml:lang="ko">레드라인</title>
+	<title xml:lang="en">Redline</title>
+	<description xml:lang="ko">스케이트·스트리트 스포츠 브랜드를 위한 레이아웃입니다. 검은 바탕에 시그널 레드를 얹고 글자를 크게 씁니다. 첫 화면은 사진이 화면을 가득 채우고, 메뉴는 전체 화면으로 열립니다. 브랜드 소개와 굿즈 판매를 한 사이트에서 함께 다룹니다. 페이지 유형은 사이트맵의 메뉴 클래스에 m(메인) / sf(전체 폭)를 입력해 지정합니다.</description>
+	<description xml:lang="en">A layout for skate and street sports brands: signal red on black with oversized type. The front page opens with a full screen photo and the menu expands to fill the screen. Brand pages and a goods shop live in one site. Set the page type by entering m (main) or sf (full width) in the menu class field of the sitemap.</description>
+	<version>1.0.0</version>
+	<date>2026-09-05</date>
+	<author email_address="zittme-contact@zzan.me" link="https://zitt.me">
+		<name xml:lang="ko">ZZAN Studio</name>
+		<name xml:lang="en">ZZAN Studio</name>
+	</author>
+
+	<menus>
+		<menu name="gnb" maxdepth="2" default="true">
+			<title xml:lang="ko">상단 메뉴</title>
+			<title xml:lang="en">Main Menu</title>
+		</menu>
+		<menu name="footer_menu" maxdepth="1">
+			<title xml:lang="ko">푸터 메뉴</title>
+			<title xml:lang="en">Footer Menu</title>
+		</menu>
+	</menus>
+
+	<extra_vars>
+		<group>
+			<title xml:lang="ko">기본</title>
+			<title xml:lang="en">Basic</title>
+			<var name="logo_image" type="image">
+				<title xml:lang="ko">로고 이미지</title>
+				<title xml:lang="en">Logo image</title>
+				<description xml:lang="ko">비워두면 아래 로고 텍스트를 씁니다. 높이 26px 기준으로 표시됩니다.</description>
+			</var>
+			<var name="logo_image_light" type="image">
+				<title xml:lang="ko">밝은 모드용 로고 이미지</title>
+				<title xml:lang="en">Light mode logo image</title>
+				<description xml:lang="ko">이 테마는 검은 바탕이 기본입니다. 밝은 모드에서 대신 쓸 로고를 넣습니다. 비워두면 기본 로고를 그대로 씁니다.</description>
+				<description xml:lang="en">This theme is dark by default. Shown instead of the default logo in light mode.</description>
+			</var>
+			<var name="logo_text" type="text">
+				<title xml:lang="ko">로고 텍스트</title>
+				<title xml:lang="en">Logo text</title>
+				<description xml:lang="ko">비워두면 사이트 제목이 표시됩니다. 대문자로 표시됩니다.</description>
+			</var>
+			<var name="point_color" type="colorpicker">
+				<title xml:lang="ko">포인트 색상</title>
+				<title xml:lang="en">Point color</title>
+				<description xml:lang="ko">비워두면 시그널 레드를 씁니다.</description>
+			</var>
+			<var name="content_width" type="select" default="1440">
+				<title xml:lang="ko">본문 최대 너비</title>
+				<title xml:lang="en">Content width</title>
+				<options value="1280"><title xml:lang="ko">좁게 (1280px)</title><title xml:lang="en">Narrow (1280px)</title></options>
+				<options value="1440"><title xml:lang="ko">기본 (1440px)</title><title xml:lang="en">Default (1440px)</title></options>
+				<options value="1680"><title xml:lang="ko">넓게 (1680px)</title><title xml:lang="en">Wide (1680px)</title></options>
+			</var>
+			<var name="color_scheme" type="select" default="dark">
+				<title xml:lang="ko">색상 모드</title>
+				<title xml:lang="en">Color scheme</title>
+				<description xml:lang="ko">이 테마는 검은 바탕을 기준으로 만들어졌습니다.</description>
+				<options value="dark"><title xml:lang="ko">항상 어둡게 (기본)</title><title xml:lang="en">Always dark (default)</title></options>
+				<options value="light"><title xml:lang="ko">항상 밝게</title><title xml:lang="en">Always light</title></options>
+				<options value="auto"><title xml:lang="ko">방문자 기기 설정에 맞춤</title><title xml:lang="en">Follow device</title></options>
+			</var>
+			<var name="use_search" type="select" default="Y">
+				<title xml:lang="ko">검색 사용</title>
+				<title xml:lang="en">Use search</title>
+				<options value="Y"><title xml:lang="ko">사용</title><title xml:lang="en">On</title></options>
+				<options value="N"><title xml:lang="ko">사용 안 함</title><title xml:lang="en">Off</title></options>
+			</var>
+			<var name="shop_mid" type="text">
+				<title xml:lang="ko">굿즈 상점 주소(mid)</title>
+				<title xml:lang="en">Goods shop mid</title>
+				<description xml:lang="ko">비워두면 첫 번째 커머스 모듈을 자동으로 씁니다. 헤더 장바구니와 굿즈 섹션이 이 값을 씁니다.</description>
+			</var>
+		</group>
+
+		<group>
+			<title xml:lang="ko">첫 화면</title>
+			<title xml:lang="en">Front page</title>
+			<var name="show_hero" type="select" default="main">
+				<title xml:lang="ko">표지 표시</title>
+				<title xml:lang="en">Show hero</title>
+				<options value="main"><title xml:lang="ko">메인 형태일 때만</title><title xml:lang="en">Main type only</title></options>
+				<options value="all"><title xml:lang="ko">서브 페이지에도 표시</title><title xml:lang="en">Sub pages too</title></options>
+				<options value="none"><title xml:lang="ko">사용 안 함</title><title xml:lang="en">Off</title></options>
+			</var>
+			<var name="hero_height" type="select" default="full">
+				<title xml:lang="ko">표지 높이</title>
+				<title xml:lang="en">Hero height</title>
+				<options value="full"><title xml:lang="ko">화면 전체 (기본)</title><title xml:lang="en">Full screen (default)</title></options>
+				<options value="tall"><title xml:lang="ko">높게 (화면의 80%)</title><title xml:lang="en">Tall (80vh)</title></options>
+				<options value="mid"><title xml:lang="ko">보통 (620px)</title><title xml:lang="en">Medium (620px)</title></options>
+			</var>
+			<var name="hero_image" type="image">
+				<title xml:lang="ko">표지 배경 이미지</title>
+				<title xml:lang="en">Hero image</title>
+			</var>
+			<var name="hero_kicker" type="text">
+				<title xml:lang="ko">표지 윗줄</title>
+				<title xml:lang="en">Hero kicker</title>
+				<description xml:lang="ko">제목 위에 붙는 짧은 라벨입니다. 대문자로 표시됩니다.</description>
+			</var>
+			<var name="hero_title" type="textarea">
+				<title xml:lang="ko">표지 제목</title>
+				<title xml:lang="en">Hero title</title>
+				<description xml:lang="ko">줄바꿈한 그대로 표시됩니다. 아주 크게 나옵니다.</description>
+			</var>
+			<var name="hero_text" type="textarea">
+				<title xml:lang="ko">표지 설명</title>
+				<title xml:lang="en">Hero description</title>
+			</var>
+			<var name="hero_link_text" type="text">
+				<title xml:lang="ko">표지 버튼 이름</title>
+				<title xml:lang="en">Hero button label</title>
+			</var>
+			<var name="hero_link_url" type="text">
+				<title xml:lang="ko">표지 버튼 링크</title>
+				<title xml:lang="en">Hero button link</title>
+			</var>
+			<var name="marquee_text" type="text">
+				<title xml:lang="ko">흐르는 문구</title>
+				<title xml:lang="en">Marquee text</title>
+				<description xml:lang="ko">표지 아래를 가로로 흐르는 띠 문구입니다. 세로줄(|)로 나누면 항목이 나뉩니다. 비워두면 띠를 표시하지 않습니다.</description>
+				<description xml:lang="en">Scrolling strip under the hero. Separate items with a vertical bar. Hidden when empty.</description>
+			</var>
+			<var name="marquee_speed" type="select" default="normal">
+				<title xml:lang="ko">흐르는 속도</title>
+				<title xml:lang="en">Marquee speed</title>
+				<options value="slow"><title xml:lang="ko">느리게</title><title xml:lang="en">Slow</title></options>
+				<options value="normal"><title xml:lang="ko">보통</title><title xml:lang="en">Normal</title></options>
+				<options value="fast"><title xml:lang="ko">빠르게</title><title xml:lang="en">Fast</title></options>
+			</var>
+		</group>
+
+		<group>
+			<title xml:lang="ko">메인 구성</title>
+			<title xml:lang="en">Front sections</title>
+			<var name="home_sections" type="repeat">
+				<title xml:lang="ko">메인페이지 섹션</title>
+				<title xml:lang="en">Front page sections</title>
+				<description xml:lang="ko">대문에 표시할 섹션을 순서대로 구성합니다. 하나도 없으면 기본 구성을 씁니다.</description>
+				<item>
+					<var name="stype" type="select" default="goods">
+						<title xml:lang="ko">섹션 종류</title>
+						<title xml:lang="en">Section type</title>
+						<options value="statement"><title xml:lang="ko">선언 문구 (큰 글자 한 덩어리)</title><title xml:lang="en">Statement</title></options>
+						<options value="riders"><title xml:lang="ko">팀 라이더</title><title xml:lang="en">Team riders</title></options>
+						<options value="stats"><title xml:lang="ko">숫자 지표</title><title xml:lang="en">Numbers</title></options>
+						<options value="goods"><title xml:lang="ko">굿즈 (상점 상품)</title><title xml:lang="en">Goods</title></options>
+						<options value="goods_new"><title xml:lang="ko">굿즈 - 새로 나온 것</title><title xml:lang="en">Goods - new</title></options>
+						<options value="goods_sale"><title xml:lang="ko">굿즈 - 할인 중</title><title xml:lang="en">Goods - on sale</title></options>
+						<options value="journal"><title xml:lang="ko">저널 (게시판 최신 글)</title><title xml:lang="en">Journal</title></options>
+						<options value="band"><title xml:lang="ko">사진 띠 (화면을 가득 채움)</title><title xml:lang="en">Photo band</title></options>
+						<options value="marquee"><title xml:lang="ko">흐르는 문구</title><title xml:lang="en">Marquee</title></options>
+					</var>
+					<var name="title" type="text"><title xml:lang="ko">섹션 제목 (비우면 자동)</title><title xml:lang="en">Title (auto when empty)</title></var>
+					<var name="text" type="textarea">
+						<title xml:lang="ko">본문</title>
+						<title xml:lang="en">Body</title>
+						<description xml:lang="ko">선언 문구와 사진 띠에서 씁니다.</description>
+					</var>
+					<var name="image" type="image">
+						<title xml:lang="ko">이미지</title>
+						<title xml:lang="en">Image</title>
+						<description xml:lang="ko">사진 띠에서 씁니다.</description>
+					</var>
+					<var name="source" type="text">
+						<title xml:lang="ko">출처</title>
+						<title xml:lang="en">Source</title>
+						<description xml:lang="ko">저널: 게시판 주소(mid). 비우면 첫 번째 게시판을 씁니다.</description>
+					</var>
+					<var name="link_text" type="text"><title xml:lang="ko">버튼 이름</title><title xml:lang="en">Button label</title></var>
+					<var name="link_url" type="text"><title xml:lang="ko">버튼 링크</title><title xml:lang="en">Button link</title></var>
+					<var name="count" type="text" default="8"><title xml:lang="ko">표시 개수</title><title xml:lang="en">Count</title></var>
+				</item>
+			</var>
+			<var name="riders" type="repeat">
+				<title xml:lang="ko">팀 라이더</title>
+				<title xml:lang="en">Team riders</title>
+				<description xml:lang="ko">팀 라이더 섹션에 쓰입니다.</description>
+				<item>
+					<var name="photo" type="image"><title xml:lang="ko">사진</title><title xml:lang="en">Photo</title></var>
+					<var name="name" type="text"><title xml:lang="ko">이름</title><title xml:lang="en">Name</title></var>
+					<var name="role" type="text"><title xml:lang="ko">종목 또는 역할</title><title xml:lang="en">Discipline or role</title></var>
+					<var name="since" type="text"><title xml:lang="ko">합류 연도</title><title xml:lang="en">Joined</title></var>
+					<var name="link_url" type="text"><title xml:lang="ko">링크</title><title xml:lang="en">Link</title></var>
+				</item>
+			</var>
+			<var name="stats" type="repeat">
+				<title xml:lang="ko">숫자 지표</title>
+				<title xml:lang="en">Numbers</title>
+				<description xml:lang="ko">숫자 지표 섹션에 쓰입니다. 숫자는 화면에 들어올 때 올라갑니다.</description>
+				<item>
+					<var name="value" type="text"><title xml:lang="ko">숫자</title><title xml:lang="en">Value</title></var>
+					<var name="suffix" type="text"><title xml:lang="ko">숫자 뒤 표기</title><title xml:lang="en">Suffix</title></var>
+					<var name="label" type="text"><title xml:lang="ko">설명</title><title xml:lang="en">Label</title></var>
+				</item>
+			</var>
+		</group>
+
+		<group>
+			<title xml:lang="ko">푸터</title>
+			<title xml:lang="en">Footer</title>
+			<var name="wordmark_text" type="text">
+				<title xml:lang="ko">푸터 대형 글자</title>
+				<title xml:lang="en">Footer wordmark</title>
+				<description xml:lang="ko">푸터 아래쪽을 가로로 채우는 큰 글자입니다. 비우면 로고 텍스트를 씁니다.</description>
+			</var>
+			<var name="footer_about" type="textarea">
+				<title xml:lang="ko">브랜드 소개 문구</title>
+				<title xml:lang="en">About text</title>
+			</var>
+			<var name="footer_tel" type="text">
+				<title xml:lang="ko">문의 전화번호</title>
+				<title xml:lang="en">Phone</title>
+			</var>
+			<var name="footer_email" type="text">
+				<title xml:lang="ko">문의 이메일</title>
+				<title xml:lang="en">Contact email</title>
+			</var>
+			<var name="sns_instagram" type="text"><title xml:lang="ko">인스타그램 주소</title><title xml:lang="en">Instagram URL</title></var>
+			<var name="sns_youtube" type="text"><title xml:lang="ko">유튜브 주소</title><title xml:lang="en">YouTube URL</title></var>
+			<var name="sns_tiktok" type="text"><title xml:lang="ko">틱톡 주소</title><title xml:lang="en">TikTok URL</title></var>
+			<var name="footer_disclaimer" type="textarea">
+				<title xml:lang="ko">하단 안내 문구</title>
+				<title xml:lang="en">Footer disclaimer</title>
+			</var>
+			<var name="footer_info" type="textarea">
+				<title xml:lang="ko">사업자·연락처 정보</title>
+				<title xml:lang="en">Business info</title>
+				<description xml:lang="ko">줄바꿈한 각 줄이 한 항목으로 표시됩니다.</description>
+			</var>
+			<var name="copyright" type="text">
+				<title xml:lang="ko">저작권 표기</title>
+				<title xml:lang="en">Copyright</title>
+			</var>
+		</group>
+	</extra_vars>
+</layout>

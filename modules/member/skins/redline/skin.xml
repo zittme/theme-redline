@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">레드라인</title>
+	<title xml:lang="en">Redline</title>
+	<description xml:lang="ko">레드라인 테마의 회원 스킨입니다. 기본 회원 스킨의 화면 구성을 그대로 쓰고, 로그인·가입·마이페이지를 테마의 로즈 푸시아 포인트에 맞춰 다시 디자인했습니다.</description>
+	<description xml:lang="en">Member skin of the Redline theme, keeping the default member skin structure with login, signup and my page restyled in the theme's rose fuchsia accent.</description>
+	<version>1.0.0</version>
+	<date>2026-08-05</date>
+	<author email_address="zittme-contact@zzan.me" link="https://zitt.me">
+		<name xml:lang="ko">ZZAN Studio</name>
+		<name xml:lang="en">ZZAN Studio</name>
+	</author>
+	<license>GPLv2</license>
+	<responsive>true</responsive>
+	<colorset>
+		<color name="white">
+			<title xml:lang="ko">기본</title>
+			<title xml:lang="en">Default</title>
+		</color>
+	</colorset>
+</skin>

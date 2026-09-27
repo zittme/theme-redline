@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">레드라인</title>
+	<title xml:lang="en">Redline</title>
+	<version>1.0.0</version>
+	<date>2026-07-29</date>
+	<author email="zittme-contact@zzan.me">ZZAN Studio</author>
+	<responsive>true</responsive>
+</skin>

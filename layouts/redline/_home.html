@@ -1,0 +1,359 @@
+@version(2)
+@php
+// 커머스 스킨 공용 헬퍼(가격 표기)는 커머스 컨트롤러가 로드한다.
+// 대문은 다른 모듈이므로 여기서 직접 불러 둔다. 커머스 미설치면 그냥 넘어간다.
+if (!function_exists('shop_item_price'))
+{
+	$rl_helper = \RX_BASEDIR . 'modules/commerce/helpers.php';
+	if (is_file($rl_helper)) { require_once $rl_helper; }
+}
+if (!function_exists('rl_price'))
+{
+	function rl_price($rl_amount)
+	{
+		if (function_exists('shop_money')) { return shop_money((int)$rl_amount); }
+		return number_format((int)$rl_amount);
+	}
+}
+if (!function_exists('rl_flat'))
+{
+	// 꺾쇠를 직접 쓰면 템플릿 컴파일이 깨지므로 chr 로 만든다
+	function rl_flat($rl_t)
+	{
+		$rl_lt = chr(60);
+		$rl_gt = chr(62);
+		$rl_t = preg_replace('/' . $rl_lt . 'br[^' . $rl_gt . ']*' . $rl_gt . '/i', ' ', (string)$rl_t);
+		return trim(strip_tags($rl_t));
+	}
+}
+if (!function_exists('rl_post_thumb'))
+{
+	// 코어 썸네일은 사이트 설정이 '첨부파일'이면 본문 이미지를 쓰지 않는다.
+	// 그런 사이트에서도 카드가 비지 않게 본문 첫 이미지를 폴백으로 쓴다.
+	function rl_post_thumb($rl_doc, $rl_w, $rl_h)
+	{
+		$rl_t = $rl_doc->getThumbnail($rl_w, $rl_h);
+		if ($rl_t) { return $rl_t; }
+		$rl_body = (string)$rl_doc->get('content');
+		$rl_lt = chr(60);
+		if (preg_match('/' . $rl_lt . 'img\s[^>]*?src=("|\')([^"\' ]+)("|\')/i', $rl_body, $rl_m))
+		{
+			return htmlspecialchars_decode(trim($rl_m[2]));
+		}
+		return '';
+	}
+}
+if (!function_exists('rl_cmp_new'))
+{
+	function rl_cmp_new($rl_a, $rl_b)
+	{
+		return (int)$rl_b->item_srl <=> (int)$rl_a->item_srl;
+	}
+}
+if (!function_exists('rl_board_rows'))
+{
+	function rl_board_rows($rl_mid, $rl_count)
+	{
+		if ($rl_mid === '')
+		{
+			foreach (ModuleModel::getMidList((object)['module' => 'board'], ['mid']) ?: [] as $rl_brow)
+			{
+				$rl_mid = (string)($rl_brow->mid ?? '');
+				break;
+			}
+		}
+		if ($rl_mid === '') { return ['mid' => '', 'rows' => []]; }
+		$rl_binfo = ModuleModel::getModuleInfoByMid($rl_mid);
+		if (!is_object($rl_binfo) || empty($rl_binfo->module_srl)) { return ['mid' => $rl_mid, 'rows' => []]; }
+		$rl_args = new stdClass;
+		$rl_args->module_srl = (int)$rl_binfo->module_srl;
+		$rl_args->list_count = $rl_count;
+		$rl_args->sort_index = 'list_order';
+		$rl_args->order_type = 'asc';
+		$rl_args->statusList = ['PUBLIC'];
+		$rl_out = getModel('document')->getDocumentList($rl_args);
+		$rl_rows = [];
+		foreach ((array)($rl_out->data ?? []) as $rl_doc) { $rl_rows[] = $rl_doc; }
+		return ['mid' => $rl_mid, 'rows' => $rl_rows];
+	}
+}
+
+// 굿즈 상점
+$rl_shop = trim((string)($rl->shop_mid ?? ''));
+if ($rl_shop === '')
+{
+	foreach (ModuleModel::getMidList((object)['module' => 'commerce'], ['mid']) ?: [] as $rl_row)
+	{
+		$rl_shop = (string)($rl_row->mid ?? '');
+		break;
+	}
+}
+
+// 섹션 구성
+$rl_secs = [];
+foreach (array_values((array)($rl->home_sections ?? [])) as $rl_srow)
+{
+	$rl_srow = (array)$rl_srow;
+	if (empty($rl_srow['stype'])) { continue; }
+	$rl_secs[] = [
+		'stype' => (string)$rl_srow['stype'],
+		'title' => trim((string)($rl_srow['title'] ?? '')),
+		'text' => trim((string)($rl_srow['text'] ?? '')),
+		'image' => trim((string)($rl_srow['image'] ?? '')),
+		'source' => trim((string)($rl_srow['source'] ?? '')),
+		'link_text' => trim((string)($rl_srow['link_text'] ?? '')),
+		'link_url' => trim((string)($rl_srow['link_url'] ?? '')),
+		'count' => max(2, min(12, (int)($rl_srow['count'] ?? 8))),
+	];
+}
+if (!count($rl_secs))
+{
+	$rl_secs = [
+		['stype' => 'statement', 'title' => '', 'text' => '', 'image' => '', 'source' => '', 'link_text' => '', 'link_url' => '', 'count' => 4],
+		['stype' => 'riders', 'title' => '', 'text' => '', 'image' => '', 'source' => '', 'link_text' => '', 'link_url' => '', 'count' => 8],
+		['stype' => 'stats', 'title' => '', 'text' => '', 'image' => '', 'source' => '', 'link_text' => '', 'link_url' => '', 'count' => 4],
+		['stype' => 'goods', 'title' => '', 'text' => '', 'image' => '', 'source' => '', 'link_text' => '', 'link_url' => '', 'count' => 8],
+		['stype' => 'journal', 'title' => '', 'text' => '', 'image' => '', 'source' => '', 'link_text' => '', 'link_url' => '', 'count' => 3],
+	];
+}
+
+// 상품 풀. 굿즈 섹션이 하나라도 있으면 한 번만 조회한다
+$rl_pool = [];
+$rl_need_items = false;
+foreach ($rl_secs as $rl_s)
+{
+	if (strpos($rl_s['stype'], 'goods') === 0) { $rl_need_items = true; }
+}
+if ($rl_need_items && $rl_shop !== '')
+{
+	$rl_out = executeQuery('commerce.getItemList', (object)[
+		'status_list' => 'sale,soldout',
+		'sort_index' => 'list_order',
+		'order_type' => 'asc',
+		'list_count' => 120,
+	]);
+	if ($rl_out->toBool() && !empty($rl_out->data))
+	{
+		$rl_rows = is_array($rl_out->data) ? $rl_out->data : [$rl_out->data];
+		$rl_now = date('YmdHis');
+		foreach ($rl_rows as $rl_it)
+		{
+			if (empty($rl_it->item_srl)) { continue; }
+			if (!empty($rl_it->sale_start) && $rl_now < $rl_it->sale_start) { continue; }
+			if (!empty($rl_it->sale_end) && $rl_now > $rl_it->sale_end) { continue; }
+			$rl_it->item_name = \Context::replaceUserLang((string)$rl_it->item_name);
+			$rl_pool[] = $rl_it;
+		}
+	}
+}
+
+$rl_riders = [];
+foreach (array_values((array)($rl->riders ?? [])) as $rl_rr)
+{
+	$rl_rr = (array)$rl_rr;
+	if (trim((string)($rl_rr['name'] ?? '')) === '') { continue; }
+	$rl_riders[] = $rl_rr;
+}
+
+$rl_stats = [];
+foreach (array_values((array)($rl->stats ?? [])) as $rl_st)
+{
+	$rl_st = (array)$rl_st;
+	if (trim((string)($rl_st['value'] ?? '')) === '') { continue; }
+	$rl_stats[] = $rl_st;
+}
+@endphp
+
+<div class="rl-home">
+	@foreach ($rl_secs as $rl_sec)
+	@php
+	$rl_type_now = $rl_sec['stype'];
+	$rl_items = [];
+	$rl_more = '';
+	$rl_title = $rl_sec['title'];
+	if (strpos($rl_type_now, 'goods') === 0)
+	{
+		foreach ($rl_pool as $rl_it)
+		{
+			if ($rl_type_now === 'goods_new' && ($rl_it->is_new ?? 'N') !== 'Y') { continue; }
+			if ($rl_type_now === 'goods_sale' && !((int)($rl_it->sale_price ?? 0) > 0 && (int)$rl_it->sale_price < (int)$rl_it->price)) { continue; }
+			$rl_items[] = $rl_it;
+		}
+		if ($rl_type_now === 'goods_new') { usort($rl_items, 'rl_cmp_new'); }
+		$rl_items = array_slice($rl_items, 0, $rl_sec['count']);
+		$rl_more = $rl_shop !== '' ? getUrl('', 'mid', $rl_shop, 'v', 'list') : '';
+		if ($rl_title === '')
+		{
+			if ($rl_type_now === 'goods_new') { $rl_title = $lang->rl_sec_goods_new; }
+			elseif ($rl_type_now === 'goods_sale') { $rl_title = $lang->rl_sec_goods_sale; }
+			else { $rl_title = $lang->rl_sec_goods; }
+		}
+	}
+	@endphp
+
+	@if ($rl_type_now === 'statement')
+	<section class="rl-statement">
+		<div class="hr-inner">
+			<span class="hr-label">{{ $rl_title !== '' ? $rl_title : $lang->rl_sec_statement }}</span>
+			<p class="rl-statement-text">{{ $rl_sec['text'] !== '' ? $rl_sec['text'] : $lang->rl_statement_default }}</p>
+			@if ($rl_sec['link_url'] !== '' && $rl_sec['link_text'] !== '')
+			<a class="rl-arrow-link" href="{{ $rl_sec['link_url'] }}">
+				<span>{{ $rl_sec['link_text'] }}</span>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h13.2l-5.1-5.1L13.5 4.5 21 12l-7.5 7.5-1.4-1.4 5.1-5.1H4z"/></svg>
+			</a>
+			@endif
+		</div>
+	</section>
+	@endif
+
+	@if ($rl_type_now === 'riders' && count($rl_riders))
+	<section class="rl-section">
+		<div class="hr-inner">
+			<div class="rl-sec-head">
+				<h2>{{ $rl_title !== '' ? $rl_title : $lang->rl_sec_riders }}</h2>
+				@if ($rl_sec['link_url'] !== '')
+				<a class="rl-arrow-link" href="{{ $rl_sec['link_url'] }}">
+					<span>{{ $rl_sec['link_text'] !== '' ? $rl_sec['link_text'] : $lang->rl_view_all }}</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h13.2l-5.1-5.1L13.5 4.5 21 12l-7.5 7.5-1.4-1.4 5.1-5.1H4z"/></svg>
+				</a>
+				@endif
+			</div>
+			<div class="rl-riders">
+				@foreach (array_slice($rl_riders, 0, $rl_sec['count']) as $rl_ri => $rl_rd)
+				@php $rl_rd_url = trim((string)($rl_rd['link_url'] ?? '')); @endphp
+				<article class="rl-rider">
+					@if ($rl_rd_url !== '')<a class="rl-rider-hit" href="{{ $rl_rd_url }}" aria-label="{{ $rl_rd['name'] }}"></a>@endif
+					<span class="rl-rider-photo" @if (!empty($rl_rd['photo'])) style="background-image:url('{{ escape($rl_rd['photo']) }}')" @endif>
+						<em class="rl-rider-no">{{ sprintf('%02d', $rl_ri + 1) }}</em>
+					</span>
+					<div class="rl-rider-body">
+						<strong>{{ $rl_rd['name'] }}</strong>
+						<span>{{ $rl_rd['role'] ?? '' }}</span>
+						@if (!empty($rl_rd['since']))<em>{{ $rl_rd['since'] }}</em>@endif
+					</div>
+				</article>
+				@endforeach
+			</div>
+		</div>
+	</section>
+	@endif
+
+	@if ($rl_type_now === 'stats' && count($rl_stats))
+	<section class="rl-stats">
+		<div class="hr-inner rl-stats-grid">
+			@foreach (array_slice($rl_stats, 0, 6) as $rl_st)
+			<div class="rl-stat">
+				<strong data-rl-count="{{ (int)preg_replace('/[^0-9]/', '', (string)$rl_st['value']) }}">{{ $rl_st['value'] }}</strong><em>{{ $rl_st['suffix'] ?? '' }}</em>
+				<span>{{ $rl_st['label'] ?? '' }}</span>
+			</div>
+			@endforeach
+		</div>
+	</section>
+	@endif
+
+	@if (strpos($rl_type_now, 'goods') === 0 && count($rl_items))
+	<section class="rl-section">
+		<div class="hr-inner">
+			<div class="rl-sec-head">
+				<h2>{{ $rl_title }}</h2>
+				@if ($rl_more !== '')
+				<a class="rl-arrow-link" href="{{ $rl_more }}">
+					<span>{{ $lang->rl_view_all }}</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h13.2l-5.1-5.1L13.5 4.5 21 12l-7.5 7.5-1.4-1.4 5.1-5.1H4z"/></svg>
+				</a>
+				@endif
+			</div>
+			<div class="rl-goods">
+				@foreach ($rl_items as $rl_it)
+				@php
+				$rl_p = (int)($rl_it->price ?? 0);
+				$rl_s = (int)($rl_it->sale_price ?? 0);
+				$rl_on = $rl_s > 0 && $rl_s < $rl_p;
+				$rl_off = ($rl_on && $rl_p > 0) ? (int)round(($rl_p - $rl_s) / $rl_p * 100) : 0;
+				@endphp
+				<a class="rl-good" href="{{ getUrl('', 'mid', $rl_shop, 'act', 'dispCommerceItem', 'item_srl', $rl_it->item_srl) }}">
+					<span class="rl-good-thumb" @if (!empty($rl_it->thumb)) style="background-image:url('{{ escape($rl_it->thumb) }}')" @endif>
+						@if (($rl_it->status ?? '') === 'soldout')<em class="rl-good-flag is-out">{{ $lang->rl_soldout }}</em>
+						@elseif ($rl_on)<em class="rl-good-flag is-sale">{{ $rl_off }}%</em>
+						@elseif (($rl_it->is_new ?? 'N') === 'Y')<em class="rl-good-flag">NEW</em>@endif
+					</span>
+					<span class="rl-good-body">
+						<span class="rl-good-name">{{ $rl_it->item_name }}</span>
+						<span class="rl-good-price">
+							@if ($rl_on)<s>{{ rl_price($rl_p) }}</s><strong>{{ rl_price($rl_s) }}</strong>
+							@else<strong>{{ rl_price($rl_p) }}</strong>@endif
+						</span>
+					</span>
+				</a>
+				@endforeach
+			</div>
+		</div>
+	</section>
+	@endif
+
+	@if ($rl_type_now === 'band')
+	<section class="rl-band" @if ($rl_sec['image'] !== '') style="background-image:url('{{ escape($rl_sec['image']) }}')" @endif>
+		<div class="hr-inner rl-band-inner">
+			@if ($rl_title !== '')<h2>{{ $rl_title }}</h2>@endif
+			@if ($rl_sec['text'] !== '')<p>{{ $rl_sec['text'] }}</p>@endif
+			@if ($rl_sec['link_url'] !== '' && $rl_sec['link_text'] !== '')
+			<a class="hr-btn hr-btn-primary hr-btn-lg" href="{{ $rl_sec['link_url'] }}">{{ $rl_sec['link_text'] }}</a>
+			@endif
+		</div>
+	</section>
+	@endif
+
+	@if ($rl_type_now === 'marquee')
+	@php
+	$rl_mq_items = [];
+	foreach (explode('|', $rl_sec['text'] !== '' ? $rl_sec['text'] : (string)($rl->marquee_text ?? '')) as $rl_mq)
+	{
+		$rl_mq = trim($rl_mq);
+		if ($rl_mq !== '') { $rl_mq_items[] = $rl_mq; }
+	}
+	@endphp
+	@if (count($rl_mq_items))
+	<div class="rl-marquee s-normal is-solid" aria-hidden="true">
+		<div class="rl-marquee-track">
+			@for ($rl_k = 0; $rl_k < 2; $rl_k++)
+			<div class="rl-marquee-run">
+				@foreach ($rl_mq_items as $rl_mq)
+				<span>{{ $rl_mq }}</span>
+				<i></i>
+				@endforeach
+			</div>
+			@endfor
+		</div>
+	</div>
+	@endif
+	@endif
+
+	@if ($rl_type_now === 'journal')
+	@php $rl_j = rl_board_rows($rl_sec['source'], $rl_sec['count']); @endphp
+	@if (count($rl_j['rows']))
+	<section class="rl-section">
+		<div class="hr-inner">
+			<div class="rl-sec-head">
+				<h2>{{ $rl_title !== '' ? $rl_title : $lang->rl_sec_journal }}</h2>
+				<a class="rl-arrow-link" href="{{ getUrl('', 'mid', $rl_j['mid']) }}">
+					<span>{{ $lang->rl_view_all }}</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h13.2l-5.1-5.1L13.5 4.5 21 12l-7.5 7.5-1.4-1.4 5.1-5.1H4z"/></svg>
+				</a>
+			</div>
+			<div class="rl-journal">
+				@foreach ($rl_j['rows'] as $rl_doc)
+				@php $rl_thumb = rl_post_thumb($rl_doc, 720, 480); @endphp
+				<a class="rl-post" href="{{ getUrl('', 'mid', $rl_j['mid'], 'document_srl', $rl_doc->document_srl) }}">
+					<span class="rl-post-thumb" @if ($rl_thumb !== '') style="background-image:url('{{ escape($rl_thumb) }}')" @endif></span>
+					<span class="rl-post-date">{{ $rl_doc->getRegdate('Y.m.d') }}</span>
+					<span class="rl-post-title">{{ $rl_doc->getTitleText() }}</span>
+				</a>
+				@endforeach
+			</div>
+		</div>
+	</section>
+	@endif
+	@endif
+
+	@endforeach
+</div>

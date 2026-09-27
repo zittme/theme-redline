@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">레드라인</title>
+	<title xml:lang="en">Redline</title>
+	<description xml:lang="ko">레드라인 테마의 굿즈 상점 스킨입니다. 검은 바탕에 각진 카드, 자간을 벌린 대문자 라벨로 맞췄습니다. 품목 수가 적은 브랜드 굿즈 구성에 맞춰 카드를 크게 씁니다.</description>
+	<description xml:lang="en">Goods shop skin of the Redline theme: square cards on black with spaced uppercase labels. Cards are sized large for the small catalogue of a brand goods line.</description>
+	<version>1.0.0</version>
+	<date>2026-09-05</date>
+	<author email_address="zittme-contact@zzan.me" link="https://zitt.me">
+		<name xml:lang="ko">ZZAN Studio</name>
+		<name xml:lang="en">ZZAN Studio</name>
+	</author>
+	<responsive>true</responsive>
+</skin>

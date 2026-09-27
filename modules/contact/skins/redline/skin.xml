@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">레드라인</title>
+	<title xml:lang="en">Redline</title>
+	<description xml:lang="ko">레드라인 테마의 컨택트 스킨입니다. 테마의 로즈 푸시아 포인트와 각진 모서리로 한 벌로 맞췄습니다.</description>
+	<description xml:lang="en">Contact Us skin of the Redline theme.</description>
+	<version>1.0.0</version>
+	<date>2026-08-18</date>
+	<author email_address="zittme-contact@zzan.me" link="https://zitt.me">
+		<name xml:lang="ko">ZZAN Studio</name>
+		<name xml:lang="en">ZZAN Studio</name>
+	</author>
+	<responsive>true</responsive>
+</skin>

@@ -1,0 +1,73 @@
+@version(2)
+@php
+$rl_foot_info = array_values(array_filter(array_map('trim', explode("\n", (string)($rl->footer_info ?? '')))));
+$rl_wordmark = trim((string)($rl->wordmark_text ?? '')) ?: trim((string)($rl->logo_text ?? '')) ?: (string)($site_title ?? '');
+$rl_foot_menu = array_values($footer_menu->list ?? []);
+
+$rl_foot_sns = [];
+if (!empty($rl->sns_instagram)) { $rl_foot_sns[] = ['Instagram', $rl->sns_instagram]; }
+if (!empty($rl->sns_youtube)) { $rl_foot_sns[] = ['YouTube', $rl->sns_youtube]; }
+if (!empty($rl->sns_tiktok)) { $rl_foot_sns[] = ['TikTok', $rl->sns_tiktok]; }
+@endphp
+
+<footer class="rl-foot">
+	<div class="hr-inner">
+		<div class="rl-foot-top">
+			<div class="rl-foot-about">
+				@if (!empty($rl->footer_about))<p>{{ $rl->footer_about }}</p>@endif
+				<div class="rl-foot-reach">
+					@if (!empty($rl->footer_email))<a href="mailto:{{ $rl->footer_email }}">{{ $rl->footer_email }}</a>@endif
+					@if (!empty($rl->footer_tel))<a href="tel:{{ preg_replace('/[^0-9+]/', '', (string)$rl->footer_tel) }}">{{ $rl->footer_tel }}</a>@endif
+				</div>
+			</div>
+
+			<div class="rl-foot-cols">
+				@if (count($rl_foot_menu))
+				<div class="rl-foot-col">
+					<span class="hr-label">{{ $lang->rl_sitemap }}</span>
+					<ul>
+						@foreach ($rl_foot_menu as $rl_fm)
+						<li><a href="{{ $rl_fm['href'] }}" @if (($rl_fm['open_window'] ?? '') === 'Y') target="_blank" rel="noopener" @endif>{{ $rl_fm['text'] }}</a></li>
+						@endforeach
+					</ul>
+				</div>
+				@endif
+
+				@if (count($rl_foot_sns))
+				<div class="rl-foot-col">
+					<span class="hr-label">{{ $lang->rl_follow }}</span>
+					<ul>
+						@foreach ($rl_foot_sns as $rl_s)
+						<li><a href="{{ $rl_s[1] }}" target="_blank" rel="noopener">{{ $rl_s[0] }}</a></li>
+						@endforeach
+					</ul>
+				</div>
+				@endif
+			</div>
+		</div>
+
+		@if (count($rl_foot_info))
+		<ul class="rl-foot-info">
+			@foreach ($rl_foot_info as $rl_line)
+			<li>{{ $rl_line }}</li>
+			@endforeach
+		</ul>
+		@endif
+
+		@if (!empty($rl->footer_disclaimer))
+		<p class="rl-foot-disclaimer">{{ $rl->footer_disclaimer }}</p>
+		@endif
+
+		<div class="rl-foot-bottom">
+			<span>{{ $rl->copyright ?: '' }}</span>
+			<button type="button" class="rl-top" data-rl-top>
+				{{ $lang->rl_to_top }}
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19.5 11l-1.4 1.4L13 7.3V21h-2V7.3l-5.1 5.1L4.5 11z"/></svg>
+			</button>
+		</div>
+	</div>
+
+	@if ($rl_wordmark !== '')
+	<div class="rl-wordmark" aria-hidden="true">{{ $rl_wordmark }}</div>
+	@endif
+</footer>

@@ -1,0 +1,149 @@
+<!--// Zittme error page (404/500 등) — 반응형, 레이아웃 위를 덮는 풀스크린 -->
+{@Context::addCSSFile('./common/css/pretendard.css')}
+<style>
+.zm-error {
+	--e-bg: #0a0a0a;
+	--e-ink: #f5f5f5;
+	--e-sub: #a8a8a8;
+	--e-mute: #8a8a8a;
+	--e-line: #3a3a3a;
+	--e-ghost: #141414;
+	--e-ghost-hover: #1f1f1f;
+	--e-code: #ff3b45;
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--e-bg);
+	font-family: Pretendard, "Pretendard Variable", system-ui, sans-serif;
+	overflow: hidden;
+}
+.zm-error::before,
+.zm-error::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(90px);
+	opacity: .12;
+	pointer-events: none;
+}
+.zm-error::before {
+	width: 420px; height: 420px;
+	left: -120px; top: -120px;
+	background: var(--e-code);
+}
+.zm-error::after {
+	width: 380px; height: 380px;
+	right: -100px; bottom: -100px;
+	background: var(--e-code);
+}
+.zm-error-inner {
+	position: relative;
+	z-index: 1;
+	max-width: 560px;
+	padding: 40px 24px;
+	text-align: center;
+}
+.zm-error-code {
+	margin: 0;
+	font-size: clamp(88px, 22vw, 150px);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -4px;
+	background: linear-gradient(120deg, #e1131d, var(--e-code));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.zm-error-title {
+	margin: 18px 0 10px;
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--e-ink);
+}
+.zm-error-desc {
+	margin: 0 0 32px;
+	font-size: 15px;
+	line-height: 1.7;
+	color: var(--e-sub);
+	word-break: keep-all;
+}
+.zm-error-actions {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+.zm-error-actions a,
+.zm-error-actions button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 132px;
+	height: 46px;
+	padding: 0 22px;
+	border-radius: 0;
+	font-family: inherit;
+	font-size: 14.5px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+.zm-error-actions .zm-btn-primary {
+	border: 0;
+	background: #e1131d;
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(225, 19, 29,.25);
+}
+.zm-error-actions .zm-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(225, 19, 29, .32); }
+.zm-error-actions .zm-btn-ghost {
+	border: 1.5px solid var(--e-line);
+	background: var(--e-ghost);
+	color: var(--e-ink);
+}
+.zm-error-actions .zm-btn-ghost:hover { background: var(--e-ghost-hover); }
+.zm-error-brand {
+	margin-top: 44px;
+	font-size: 12.5px;
+	color: var(--e-mute);
+	letter-spacing: .2px;
+}
+.zm-error.is-light { --e-bg: #f5f5f5; --e-ink: #0a0a0a; --e-sub: #555555; --e-mute: #6b6b6b; --e-line: #cfcfcf; --e-ghost: #ffffff; --e-ghost-hover: #ececec; --e-code: #e1131d; }
+@media (max-width: 480px) {
+	.zm-error-inner { padding: 32px 20px; }
+	.zm-error-title { font-size: 19px; }
+	.zm-error-desc { font-size: 14px; }
+	.zm-error-actions a, .zm-error-actions button { min-width: 0; flex: 1 1 40%; }
+}
+</style>
+
+<section class="zm-error">
+	<div class="zm-error-inner">
+		<h1 class="zm-error-code">{$http_status_code}</h1>
+		<!--@if($http_status_code == 404)-->
+			<p class="zm-error-title">{$lang->zm_error_404_title}</p>
+			<p class="zm-error-desc">{$lang->zm_error_404_desc}</p>
+		<!--@elseif($http_status_code >= 500)-->
+			<p class="zm-error-title">{$lang->zm_error_500_title}</p>
+			<p class="zm-error-desc">{$lang->zm_error_500_desc}</p>
+		<!--@else-->
+			<p class="zm-error-title">{$http_status_message}</p>
+			<p class="zm-error-desc">{$lang->zm_error_generic_desc}</p>
+		<!--@end-->
+		<div class="zm-error-actions">
+			<button type="button" class="zm-btn-ghost" onclick="if (history.length > 1) { history.back(); } else { window.location.href = '{\RX_BASEURL}'; }">{$lang->zm_error_go_back}</button>
+			<a class="zm-btn-primary" href="{\RX_BASEURL}">{$lang->zm_error_go_home}</a>
+		</div>
+		<p class="zm-error-brand">{Context::getSiteTitle()}</p>
+	</div>
+</section>
+<script>
+(function () {
+	var t = null;
+	try { t = localStorage.getItem('rl-theme-last') || localStorage.getItem('rl-theme'); } catch (e) {}
+	if (t === 'light') { document.querySelector('.zm-error').classList.add('is-light'); }
+})();
+</script>

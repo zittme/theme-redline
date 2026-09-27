@@ -1,0 +1,126 @@
+@charset "utf-8";
+/* 독립 화면(레이아웃 밖)이라 웹폰트를 직접 불러온다. 경로는 이 파일 위치 기준이다 */
+@font-face {
+	font-family: 'Pretendard';
+	src: url('../../../../../../common/fonts/PretendardVariable.woff2') format('woff2-variations');
+	font-weight: 45 920;
+	font-style: normal;
+	font-display: swap;
+}
+:root {
+	--zm-brand: #e1131d;
+	--zm-brand-hover: #b60d16;
+	--zm-brand-soft: rgba(225, 19, 29, .07);
+	--zm-text: #f5f5f5;
+	--zm-text-sub: #a8a8a8;
+	--zm-border: #262626;
+	--zm-bg: #141414;
+	--zm-surface: #0a0a0a;
+}
+
+body, #access table, #access input, #access textarea, #access select, #access button, #access label {
+	font-family: Pretendard, 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+		'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+	font-size: 14px;
+}
+body { background: var(--zm-surface); }
+
+#access {
+	width: min(440px, calc(100% - 32px));
+	margin: 8vh auto 40px;
+	background: var(--zm-bg);
+	border: 1px solid var(--zm-border);
+	border-radius: 0;
+	box-shadow: 0 18px 40px -24px rgba(10, 10, 10, .3);
+	box-sizing: border-box;
+	overflow: hidden;
+}
+#access > .login-header { padding: 22px 24px 0; border-bottom: 0; }
+#access > .login-header > h1 { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; color: var(--zm-text); }
+#access > .login-header > h1 > i { display: none; }
+#access > .login-body { max-height: none; padding: 16px 24px 22px; color: var(--zm-text-sub); }
+#access > .login-body > *:first-child { margin-top: 0; }
+#access > .login-footer {
+	padding: 14px 24px;
+	margin-bottom: 0;
+	text-align: right;
+	background: var(--zm-surface);
+	border-top: 1px solid var(--zm-border);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--zm-text-sub);
+	*zoom: 1;
+}
+#access > .login-footer:before,
+#access > .login-footer:after { display: table; line-height: 0; content: ""; clear: both; }
+
+#access .control-group { position: relative; padding: 0; margin: 0 0 12px; clear: both; }
+#access .control-group.captcha { margin-bottom: 10px; }
+#access .message { padding: 12px 14px; margin: 0 0 14px; border: 1px solid var(--zm-border); border-radius: 0; background: var(--zm-surface); color: var(--zm-text); line-height: 1.6; }
+#access .message.error { border-color: rgba(225, 19, 29, .35); background: rgba(225, 19, 29, .06); color: #ff6a72; }
+#access .message.info { border-color: rgba(225, 19, 29, .35); background: var(--zm-brand-soft); color: var(--hr-brand-text, var(--zm-brand)); }
+#access .message.location { word-break: break-all; }
+
+#access form { margin: 0; }
+#access fieldset { margin: 0; border: 0; padding: 0; }
+#access label { cursor: pointer; display: inline-block; color: var(--zm-text-sub); }
+#access input[type="text"],
+#access input[type="email"],
+#access input[type="password"] {
+	width: 100%;
+	box-sizing: border-box;
+	height: 46px;
+	padding: 0 14px;
+	margin-bottom: 8px;
+	border: 1px solid var(--zm-border);
+	border-radius: 0;
+	background: var(--zm-bg);
+	color: var(--zm-text);
+	font-family: inherit;
+	font-size: 14.5px;
+}
+#access input[type="text"]:focus,
+#access input[type="email"]:focus,
+#access input[type="password"]:focus { outline: 0; border-color: var(--zm-brand); box-shadow: 0 0 0 3px var(--zm-brand-soft); }
+#access input[type="checkbox"] { margin: 0 4px 0 0; accent-color: var(--zm-brand); }
+
+#access .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 42px;
+	padding: 0 20px;
+	border: 1px solid var(--zm-border);
+	border-radius: 0;
+	background: var(--zm-bg);
+	color: var(--zm-text-sub);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color .15s, color .15s, background-color .15s;
+}
+#access .btn:hover { border-color: var(--zm-brand); color: var(--hr-brand-text, var(--zm-brand)); }
+#access .btn.btn-inverse,
+#access input[type="submit"].btn,
+#access .submit {
+	background: var(--zm-brand);
+	border-color: var(--zm-brand);
+	color: var(--hr-on-brand, #fff);
+	font-weight: 700;
+}
+#access .btn.btn-inverse:hover,
+#access input[type="submit"].btn:hover,
+#access .submit:hover { background: var(--zm-brand-hover); border-color: var(--zm-brand-hover); color: #fff; }
+#access .submit { position: static; width: 100%; margin-top: 4px; }
+
+#access p { margin: 10px 0; line-height: 1.65; }
+#access #warning { margin-right: 0; font-size: 12.5px; color: var(--zm-text-sub); }
+#access a { color: var(--hr-brand-text, var(--zm-brand)); text-decoration: none; font-weight: 600; }
+#access a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+@media all and (max-width: 480px) {
+	#access { margin-top: 24px; }
+}
