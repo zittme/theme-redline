@@ -103,7 +103,7 @@ foreach (array_values((array)($rl->home_sections ?? [])) as $rl_srow)
 		'source' => trim((string)($rl_srow['source'] ?? '')),
 		'link_text' => trim((string)($rl_srow['link_text'] ?? '')),
 		'link_url' => trim((string)($rl_srow['link_url'] ?? '')),
-		'count' => max(2, min(12, (int)($rl_srow['count'] ?? 8))),
+		'count' => max(2, min(12, trim((string)($rl_srow['count'] ?? '')) !== '' ? (int)$rl_srow['count'] : 8)),
 	];
 }
 if (!count($rl_secs))
